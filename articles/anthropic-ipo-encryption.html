@@ -218,16 +218,22 @@
 <script>
     const canvas = document.getElementById('matrix');
     const ctx = canvas.getContext('2d');
+    const fontSize = 14;
     let drops = [];
+    let columns = 0;
     function resizeCanvas() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        drops = Array(Math.ceil(canvas.height / 20)).fill(0);
+        // ONE column of drops per character cell ACROSS the canvas.
+        // (This was previously sized from canvas.height, which produced a column
+        // count far smaller than the canvas needs — the rain only covered the
+        // left-hand band of the page.)
+        columns = Math.ceil(canvas.width / fontSize);
+        drops = Array(columns).fill(0);
     }
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01';
-    let fontSize = 14;
     function draw() {
         ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
