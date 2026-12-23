@@ -29,7 +29,7 @@ Our AI agent team (10 members):
 - [Founder Bio — Kris Racette](https://executivemind.io/kris-racette-bio)
 
 ## Open-Source Products
-- [Coldguard](https://github.com/Roughn3ck/coldguard) — Local-first, open-source password manager. One encrypted file. Zero network. MIT licensed, v1.1.0 (2026-12-24).
+- [Coldguard](https://github.com/Roughn3ck/coldguard) — Local-first, open-source password manager. One encrypted file. Zero network. Desktop app and CLI for Linux and Windows. MIT licensed, v1.1.0 (2026-12-24).
 - [Agent In The Armchair](https://executivemind.io/armchair) — Real-time local Voice-to-Text + AI agent for every comms app. MIT licensed.
 - [Gym Tracker](https://executivemind.io/gym-tracker) — Open-source Flutter fitness tracker, strength & hypertrophy modes.
 
