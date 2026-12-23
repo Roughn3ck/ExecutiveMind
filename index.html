@@ -149,13 +149,9 @@
       { "@context": "https://schema.org", "@type": "Service", "serviceType": "AI Strategy Consultation", "provider": { "@type": "Organization", "name": "Executive Mind", "url": "https://executivemind.io" }, "description": "Developing a roadmap for integrating AI technologies into your business, maximizing ROI and scalability.", "areaServed": ["Brisbane","Gold Coast","Queensland","Australia"] },
       { "@context": "https://schema.org", "@type": "Service", "serviceType": "Custom AI Solutions", "provider": { "@type": "Organization", "name": "Executive Mind", "url": "https://executivemind.io" }, "description": "Predictive analytics, automation, and process optimization tailored to your business.", "areaServed": ["Brisbane","Gold Coast","Queensland","Australia"] },
       { "@context": "https://schema.org", "@type": "Service", "serviceType": "AI Workshops & Training", "provider": { "@type": "Organization", "name": "Executive Mind", "url": "https://executivemind.io" }, "description": "Hands-on training sessions to upskill your team on AI tools and best practices.", "areaServed": ["Brisbane","Gold Coast","Queensland","Australia"] },
-      { "@context": "https://schema.org", "@type": "Service", "serviceType": "Agent In The Armchair — Real-Time Local AI Voice Agent", "provider": { "@type": "Organization", "name": "Executive Mind", "url": "https://executivemind.io" }, "description": "Real-time streaming Voice-to-Text + AI Agent. Built for Microsoft Teams, runs on every audio app your machine plays through — WhatsApp, Signal, Messenger, Webex, WeChat, Zoom, Discord. Invisible to the host app (no bot joins). Runs entirely on local hardware. Transcribes with speaker diarization. Speaks when directly addressed using pluggable local TTS (Piper, Kokoro, or Chatterbox voice cloning). Open source (MIT).", "url": "https://executivemind.io/armchair", "areaServed": ["Brisbane","Gold Coast","Queensland","Australia"] }
+      { "@context": "https://schema.org", "@type": "Service", "serviceType": "Agent In The Armchair — Real-Time Local AI Voice Agent", "provider": { "@type": "Organization", "name": "Executive Mind", "url": "https://executivemind.io" }, "description": "Real-time streaming Voice-to-Text + AI Agent. Built for Microsoft Teams, runs on every audio app your machine plays through — WhatsApp, Signal, Messenger, Webex, WeChat, Zoom, Discord. Invisible to the host app (no bot joins). Runs entirely on local hardware. Transcribes with speaker diarization. Speaks when directly addressed using pluggable local TTS (Piper, Kokoro, or Chatterbox voice cloning). Open source (MIT).", "url": "https://executivemind.io/armchair", "areaServed": ["Brisbane","Gold Coast","Queensland","Australia"] },
+      { "@context": "https://schema.org", "@type": "Service", "serviceType": "Coldguard — Local-First Open-Source Password Manager", "provider": { "@type": "Organization", "name": "Executive Mind", "url": "https://executivemind.io" }, "description": "Local-first, open-source password manager. One encrypted file. Zero network. The vault is a single encrypted file on your own disk — Argon2id key derivation, AES-256-GCM authenticated encryption, no server, no account, no cloud, no telemetry. Desktop app and CLI for Linux and Windows. Credential-expiry tracking, auto-lock, 30-second clipboard clear, CSV import, 10 encrypted backups. Open source (MIT).", "url": "https://executivemind.io/coldguard", "areaServed": ["Brisbane","Gold Coast","Queensland","Australia"] }
     ]
-    </script>
-    <!-- Coldguard — added 2026-12-24. SoftwareApplication (not Service): it is a downloadable
-         OSS tool, not a consulting service. codeRepository/URL point at the GitHub release. -->
-    <script type="application/ld+json">
-    { "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Coldguard", "applicationCategory": "SecurityApplication", "applicationSubCategory": "Password Manager", "description": "Local-first, open-source password manager. One encrypted file. Zero network. The vault is a single encrypted file on your own disk — Argon2id key derivation, AES-256-GCM authenticated encryption, no server, no account, no cloud, no telemetry. Desktop app and CLI for Linux and Windows.", "url": "https://github.com/Roughn3ck/coldguard", "codeRepository": "https://github.com/Roughn3ck/coldguard", "softwareVersion": "1.1.0", "datePublished": "2026-12-24", "license": "https://opensource.org/licenses/MIT", "operatingSystem": "Linux, Windows", "programmingLanguage": "Python", "author": { "@type": "Organization", "name": "Executive Mind", "url": "https://executivemind.io" }, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" } }
     </script>
     <link rel="stylesheet" href="/assets/reveal.v2.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -650,20 +646,28 @@
                     </div>
                 </a>
 
-                <!-- Coldguard — Open Source (added 2026-12-24, v1.1.0 release) -->
-                <a href="https://github.com/Roughn3ck/coldguard" target="_blank" rel="noopener noreferrer" class="rounded-lg overflow-hidden shadow hover:-translate-y-2 transition-transform duration-300 border-l-4 border-green-400 group block bg-black/60">
-                    <div class="p-5 flex flex-col items-center justify-center h-40 bg-gradient-to-br from-green-900/40 to-black/80">
-                        <img src="/assets/coldguard-logo.v1.jpg" alt="Coldguard logo — neon green crystalline padlock" class="w-16 h-16 mb-2 object-contain coldguard-glow">
-                        <h4 class="font-bold text-green-300 mb-1 text-center group-hover:text-white transition-colors">Coldguard</h4>
-                        <p class="text-xs text-gray-400 text-center">Local-First Password Manager</p>
+                <!-- Coldguard — Open Source (added 2026-12-24, v1.1.0 release).
+                     Primary link now points at the dedicated /coldguard subpage (Kris, 2026-12-24);
+                     the SoftwareApplication JSON-LD moved to that page. GitHub stays reachable as a
+                     secondary link on the card and as the primary source link on the subpage. -->
+                <div class="relative rounded-lg overflow-hidden shadow hover:-translate-y-2 transition-transform duration-300 border-l-4 border-green-400 group block bg-black/60">
+                    <a href="/coldguard" class="block after:absolute after:inset-0 after:content-['']">
+                        <div class="p-5 flex flex-col items-center justify-center h-40 bg-gradient-to-br from-green-900/40 to-black/80">
+                            <img src="/assets/coldguard-logo.v1.jpg" alt="Coldguard logo — neon green crystalline padlock" class="w-16 h-16 mb-2 object-contain coldguard-glow">
+                            <h4 class="font-bold text-green-300 mb-1 text-center group-hover:text-white transition-colors">Coldguard</h4>
+                            <p class="text-xs text-gray-400 text-center">Local-First Password Manager</p>
+                        </div>
+                        <div class="p-5 pb-3">
+                            <h4 class="font-bold text-green-300 mb-2 group-hover:text-green-400 transition-colors">Coldguard — Local-First Password Manager 🧊</h4>
+                            <p class="text-sm">Local-first, open-source password manager. One encrypted file. Zero network. Your whole vault is a single ciphertext file on your own disk — Argon2id key derivation, AES-256-GCM authenticated encryption, no server, no account, no cloud, no telemetry, no code path to the internet at all. Desktop app and CLI for Linux and Windows — standalone Windows binaries attached to the v1.1.0 release, Linux installs from source. Credential-expiry tracking, clipboard auto-clear. The best password manager is one you can actually audit.</p>
+                            <p class="text-xs font-mono text-gray-500 mt-2">MIT licensed · v1.1.0 — released 2026-12-24 · Linux + Windows</p>
+                        </div>
+                    </a>
+                    <div class="px-5 pb-5 flex flex-wrap gap-2 relative z-10">
+                        <a href="/coldguard" class="inline-block text-xs font-bold text-green-400 bg-green-400/10 px-3 py-1 rounded hover:bg-green-400/20 transition-colors">Explore Coldguard →</a>
+                        <a href="https://github.com/Roughn3ck/coldguard" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-gray-400 hover:text-green-400 bg-gray-400/10 hover:bg-green-400/10 px-3 py-1 rounded transition-colors">Open Source on GitHub →</a>
                     </div>
-                    <div class="p-5">
-                        <h4 class="font-bold text-green-300 mb-2 group-hover:text-green-400 transition-colors">Coldguard — Local-First Password Manager 🧊</h4>
-                        <p class="text-sm">Local-first, open-source password manager. One encrypted file. Zero network. Your whole vault is a single ciphertext file on your own disk — Argon2id key derivation, AES-256-GCM authenticated encryption, no server, no account, no cloud, no telemetry, no code path to the internet at all. Desktop app and CLI for Linux and Windows — standalone Windows binaries attached to the v1.1.0 release, Linux installs from source. Credential-expiry tracking, clipboard auto-clear. The best password manager is one you can actually audit.</p>
-                        <p class="text-xs font-mono text-gray-500 mt-2">MIT licensed · v1.1.0 — released 2026-12-24 · Linux + Windows</p>
-                        <span class="inline-block mt-3 text-xs font-bold text-green-400 bg-green-400/10 px-3 py-1 rounded">Open Source → GitHub</span>
-                    </div>
-                </a>
+                </div>
 
             </div>
         </div>

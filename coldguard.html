@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <title>Coldguard — Local-First Open-Source Password Manager | Executive Mind</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="geo.region" content="AU-QLD">
+    <meta name="geo.placename" content="Brisbane">
+    <meta name="geo.position" content="-27.4698;153.0251">
+    <meta name="ICBM" content="-27.4698, 153.0251">
+    <link rel="icon" type="image/svg+xml" href="/assets/em_logo.svg">
+    <meta name="description" content="Coldguard — a local-first, open-source password manager by Executive Mind. One encrypted file. Zero network. Argon2id key derivation, AES-256-GCM authenticated encryption, no server, no cloud, no telemetry. Credential-expiry tracking, auto-lock, 30-second clipboard clear, CSV import, 10 encrypted backups. Windows download, MIT licensed, v1.1.0.">
+    <link rel="canonical" href="https://executivemind.io/coldguard">
+    <meta property="og:url" content="https://executivemind.io/coldguard">
+    <meta property="og:title" content="Coldguard — Local-First Open-Source Password Manager | Executive Mind">
+    <meta property="og:description" content="Local-first, open-source password manager. One encrypted file. Zero network. Argon2id + AES-256-GCM, credential-expiry tracking, auto-lock, 30-second clipboard clear, CSV import. Windows download, MIT licensed, v1.1.0.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://executivemind.io/assets/coldguard-banner.v1.jpg">
+    <meta property="og:image:alt" content="Coldguard — a neon green crystalline padlock beside the word COLDGUARD and the tagline 'One encrypted file. Zero network.' on a black ground">
+    <meta property="og:site_name" content="Executive Mind">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Coldguard — Local-First Open-Source Password Manager | Executive Mind">
+    <meta name="twitter:description" content="Local-first, open-source password manager. One encrypted file. Zero network. Argon2id + AES-256-GCM, expiry tracking, auto-lock, 30s clipboard clear, CSV import. MIT licensed, v1.1.0.">
+    <meta name="twitter:image" content="https://executivemind.io/assets/coldguard-banner.v1.jpg">
+    <meta name="twitter:image:alt" content="Coldguard — a neon green crystalline padlock beside the word COLDGUARD and the tagline 'One encrypted file. Zero network.' on a black ground">
+    <meta name="author" content="Executive Mind">
+    <meta name="keywords" content="Coldguard, password manager, open source password manager, local-first password manager, offline password manager, Argon2id, AES-256-GCM, credential expiry tracking, auto-lock, clipboard auto-clear, CSV import, encrypted backups, password manager Brisbane, Executive Mind, Kris Racette, Brisbane, Gold Coast, Queensland, MIT licensed, zero telemetry, vault encryption, password generator">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Coldguard",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Password Manager",
+      "description": "Coldguard — a local-first, open-source password manager. Your vault is one encrypted file on your own disk. No server, no account, no cloud, no telemetry, no network code path at all. Argon2id key derivation, AES-256-GCM authenticated encryption, credential-expiry tracking, auto-lock, 30-second clipboard clear, CSV import and 10 rotating encrypted backups. Desktop app and CLI for Linux and Windows.",
+      "url": "https://executivemind.io/coldguard",
+      "codeRepository": "https://github.com/Roughn3ck/coldguard",
+      "downloadUrl": "https://github.com/Roughn3ck/coldguard/releases/download/v1.1.0/Coldguard.exe",
+      "installUrl": "https://github.com/Roughn3ck/coldguard#quick-start",
+      "softwareVersion": "1.1.0",
+      "datePublished": "2026-12-24",
+      "license": "https://opensource.org/licenses/MIT",
+      "operatingSystem": "Linux, Windows",
+      "programmingLanguage": "Python",
+      "image": "https://executivemind.io/assets/coldguard-banner.v1.jpg",
+      "featureList": [
+        "No server, no account, no cloud, no telemetry",
+        "Argon2id key derivation (64 MiB / t=3 / p=4, versioned in the vault header)",
+        "KEK/DEK key hierarchy — changing the passphrase re-wraps, never re-encrypts",
+        "AES-256-GCM authenticated encryption with the full header bound as associated data",
+        "Credential and token expiry tracking (T-30 warning, T-7 urgent, expired highlighted)",
+        "Auto-lock after idle with explicit key zeroization on lock",
+        "30-second clipboard auto-clear with a visible countdown",
+        "CSV import with dry-run preview",
+        "10 rotating encrypted backups, written atomically",
+        "Password generator and strength meter",
+        "Search and tag filter across entries",
+        "Desktop app and full CLI against the same vault file",
+        "Auditable crypto core — ~600 lines of Python, 97 tests, RFC 9106 known-answer vectors",
+        "MIT licensed, open source"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Executive Mind",
+        "url": "https://executivemind.io"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Kris Racette",
+        "url": "https://krisracette.me"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "AUD"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="/assets/reveal.v2.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/assets/nav.js?v=20261007" defer></script>
+    <script src="/assets/reveal.v2.js" defer></script>
+    <script src="/assets/footer.v3.js" defer></script>
+    <style>
+        body { background-color: #000; color: #56e98f; font-family: 'Courier New', Courier, monospace; margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; }
+        a { color: inherit; text-decoration: none; }
+        ::-webkit-scrollbar { display: none; }
+        .matrix-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: #000; opacity: 0.3; }
+        .matrix-bg canvas { display: block; }
+        /* 🧊 Coldguard mark — soft green neon halo, same language as the Armchair glow */
+        .coldguard-glow { filter: drop-shadow(0 0 12px rgba(86, 233, 143, 0.4)); }
+    </style>
+</head>
+<body class="antialiased">
+
+<div class="matrix-bg"><canvas id="matrix"></canvas></div>
+
+<h1 class="sr-only">Coldguard — Local-First Open-Source Password Manager by Executive Mind</h1>
+
+<div data-nav-slot data-nav-flavour="main" data-nav-active=""></div>
+
+<!-- Hero Section -->
+<section class="min-h-[70vh] flex flex-col justify-center items-center text-green-400 relative overflow-hidden reveal-section">
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-br from-black/80 via-transparent to-black/60"></div>
+    <div class="z-10 px-4 py-20 md:py-24 max-w-3xl text-center">
+        <div class="inline-block px-4 py-1 bg-green-900/30 border border-green-500/30 rounded-full text-xs font-mono text-green-400 uppercase tracking-widest mb-6">Executive Mind Product • Open Source (MIT) • v1.1.0</div>
+        <picture>
+            <source srcset="/assets/coldguard-logo.v1.webp" type="image/webp">
+            <img src="/assets/coldguard-logo.v1.jpg" alt="Coldguard logo — a neon green crystalline padlock with a single solid bar across its body" class="coldguard-glow w-28 h-28 md:w-36 md:h-36 mx-auto mb-6 object-contain">
+        </picture>
+        <h2 class="text-4xl md:text-6xl font-bold text-white mb-4 reveal reveal-scale">COLDGUARD</h2>
+        <p class="text-xl md:text-2xl text-green-400 font-mono mb-2">Local-first, open-source password manager. One encrypted file. Zero network.</p>
+        <p class="text-gray-400 max-w-2xl mx-auto mb-8 mt-4">Your whole vault is a single ciphertext file on your own disk — Argon2id key derivation, AES-256-GCM authenticated encryption, no server, no account, no cloud, no telemetry, <strong class="text-green-300">no code path to the internet at all</strong>. The best password manager is one you can actually audit.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="https://github.com/Roughn3ck/coldguard/releases/download/v1.1.0/Coldguard.exe" target="_blank" rel="noopener noreferrer" class="inline-block bg-green-500 hover:bg-green-600 text-black font-bold py-4 px-8 rounded-lg text-lg uppercase tracking-wider transition-all duration-300 shadow-2xl border-2 border-green-300">
+                Download for Windows →
+            </a>
+            <a href="https://github.com/Roughn3ck/coldguard" target="_blank" rel="noopener noreferrer" class="inline-block border border-green-500 text-green-400 hover:bg-green-500/10 font-bold py-4 px-8 rounded-lg text-lg uppercase tracking-wider transition-all duration-300">
+                View source on GitHub
+            </a>
+        </div>
+        <p class="text-xs text-gray-500 mt-6 font-mono">MIT licensed • v1.1.0 — released 2026-12-24 • Linux + Windows</p>
+    </div>
+</section>
+
+<!-- The Problem: the vault you don't control -->
+<section class="py-16 reveal-section" aria-label="The Problem">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-green-400 font-bold text-2xl md:text-3xl mb-5 reveal">The Problem — Your Passwords Live on Someone Else's Server</h2>
+        <p class="mb-6 text-gray-300">
+            Every hosted password manager makes the same bargain. Your vault is encrypted with a key derived from a master password that <em>they</em> chose the cost of, on hardware <em>they</em> run, behind an account <em>they</em> control, and the recovery path back into your vault runs through <em>their</em> support desk. That is not a technical detail. That is the product.
+        </p>
+        <p class="mb-6 text-gray-300">
+            It gets worse the more features arrive. Breach-check APIs send your email addresses to a third party. Auto-update checks phone home on every launch. Crash reporting ships a stack trace — and stack traces are full of file paths, argument names, and occasionally arguments themselves. Breach notifications arrive by email, which is exactly the channel an attacker with access to your mailbox would already be reading.
+        </p>
+        <p class="mb-6 text-gray-300">
+            None of it is necessary. A password manager needs to do one thing: keep a list of secrets encrypted at rest, and hand them back when you ask. That is a file and a key derivation. Everything else is a service somebody has to operate — and a service is a thing that can be breached, subpoenaed, sold, or simply left unmaintained.
+        </p>
+    </div>
+</section>
+
+<!-- The Solution -->
+<section id="how-it-works" class="py-16 reveal-section" aria-label="How Coldguard Works">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-green-400 font-bold text-2xl md:text-3xl mb-5 reveal">The Solution — A Vault That Is Just a File</h2>
+        <p class="mb-6 text-gray-300">
+            <strong class="text-green-300">Coldguard</strong> is that file and nothing else. Your entries live in one encrypted blob on your own disk. There is no server to breach because there is no server. There is no account to phish because there is no account. There is no cloud copy, no telemetry, no auto-update check, no crash reporter — <em>the program contains no code that opens a socket</em>. Copy the vault file to a USB stick and it is still encrypted. Copy it to your own cloud drive and it is still encrypted. Anyone who holds that file faces Argon2id and authenticated encryption, and nothing else.
+        </p>
+        <p class="mb-6 text-gray-300">
+            The key hierarchy is deliberate. Your master passphrase derives a <strong class="text-green-300">key-encryption key</strong> with Argon2id; that KEK wraps a random 256-bit <strong class="text-green-300">data-encryption key</strong> stored in the vault header; the DEK encrypts your entries with AES-256-GCM. Change your passphrase and Coldguard re-wraps the DEK — it never re-encrypts the vault, so a passphrase rotation is fast and the ciphertext never leaves your disk twice.
+        </p>
+        <div class="flex flex-col md:flex-row items-center gap-8 mt-8">
+            <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400 w-full md:w-auto flex-1">
+                <h3 class="font-bold text-green-300 mb-2">The Vault File</h3>
+                <p class="text-sm text-gray-400">One ciphertext file. Every header field — including the KDF parameters — is bound into the AEAD as associated data, so tampering with the file, including a downgrade attempt on the derivation cost, is detected rather than accepted. Writes are atomic; ten rotating ciphertext backups (.1–.10) sit alongside it. Single-instance file lock, so two writers can never corrupt one vault.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400 w-full md:w-auto flex-1">
+                <h3 class="font-bold text-green-300 mb-2">The Crypto Core</h3>
+                <p class="text-sm text-gray-400">About 600 lines of Python with three pinned dependencies. Small enough to actually read. Tested against RFC 9106 known-answer vectors for Argon2id, plus a tamper test on every single header field, and a wrong-passphrase path that returns one generic error — no oracle distinguishing "wrong password" from "corrupt file".</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid -->
+<section id="features" class="py-16 reveal-section" aria-label="Coldguard Features">
+    <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-green-400 font-bold text-2xl md:text-3xl mb-8 reveal">Features</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">🔌</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">No Server, No Cloud, No Telemetry</h3>
+                <p class="text-sm text-gray-400">No sync. No account. No breach-check API. No auto-update fetch. No crash reporter. Coldguard makes no network connections at all — it cannot leak your vault to the internet because it has no code path that talks to it.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">🔐</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">Argon2id + AES-256-GCM</h3>
+                <p class="text-sm text-gray-400">Argon2id key derivation at 64 MiB / t=3 / p=4 by default, with the parameters versioned inside the vault header and raisable. AES-256-GCM authenticated encryption with the full header bound as associated data, so every field is tamper-evident.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">⏳</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">Credential Expiry Tracking</h3>
+                <p class="text-sm text-gray-400">Token and credential expiry dates, tracked per entry: T-30 warning, T-7 urgent, expired highlighted. Never miss a personal access token rotation again — the vault tells you before the API does.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">🔒</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">Auto-Lock &amp; Zeroization</h3>
+                <p class="text-sm text-gray-400">Auto-locks after five minutes idle (configurable down to one), and on minimise or screen lock. Keys are explicitly zeroized on lock, core dumps are disabled, and the process runs non-dumpable so a locked vault leaves nothing useful in memory.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">📋</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">30-Second Clipboard Clear</h3>
+                <p class="text-sm text-gray-400">Every copy self-destructs after 30 seconds, with a visible countdown so you know when to paste. The vault locks before the countdown even starts — a locked vault will not copy anything out of it.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">📥</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">CSV Import</h3>
+                <p class="text-sm text-gray-400">Bring entries in from a spreadsheet or another manager, with a dry-run preview before anything is written. The importer is fuzz-tested: malformed input never crashes it and never echoes a cell value back to you.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">💾</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">10 Encrypted Backups</h3>
+                <p class="text-sm text-gray-400">Ten rotating backups (.1–.10), and they are ciphertext too — not plaintext snapshots. Writes are atomic and crash-safe, so a power cut mid-save cannot leave you with half a vault.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">🎲</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">Generator &amp; Strength Meter</h3>
+                <p class="text-sm text-gray-400">Configurable password generator with length and character-set controls, plus a strength meter on every entry. Search and tag filter across the whole vault.</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg shadow hover:-translate-y-2 transition-transform duration-300 cursor-pointer border-l-4 border-green-400 group">
+                <span class="inline-block mb-2 text-green-400 text-2xl">🖥️</span>
+                <h3 class="font-bold text-green-300 mb-2 group-hover:text-green-400">Desktop App &amp; Full CLI</h3>
+                <p class="text-sm text-gray-400">A dark-theme desktop UI and a complete command-line tool, both working against the same vault file — on Windows and on Linux (WSL works too). Nothing to sync, because nothing is shared.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Threat model — the honest version -->
+<section id="threat-model" class="py-16 reveal-section" aria-label="Threat Model">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-green-400 font-bold text-2xl md:text-3xl mb-5 reveal">Threat Model — What It Defends Against, and What It Doesn't</h2>
+        <p class="mb-8 text-gray-400">
+            Password managers are sold on the strength of their marketing. This one is sold on the strength of its crypto, and that only means something if the limits are stated as clearly as the claims. So here they are, in full.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400">
+                <h3 class="font-bold text-green-300 mb-3">✓ Defends against</h3>
+                <ul class="text-sm text-gray-400 space-y-3">
+                    <li><strong class="text-gray-200">Offline attackers holding your vault file.</strong> They get ciphertext and nothing else — Argon2id and AES-256-GCM stand between the file and your entries. Copy the file to a USB stick, to a shared drive, to a cloud bucket you own; it stays encrypted wherever it lands.</li>
+                    <li><strong class="text-gray-200">Memory-scraping attempts against a locked vault.</strong> Keys are explicitly zeroized on lock, core dumps are disabled, and the process runs non-dumpable, so a locked vault leaves no usable key material behind.</li>
+                    <li><strong class="text-gray-200">Vault file corruption and partial writes.</strong> Atomic writes plus authenticated encryption mean a half-written or corrupted file is detected, not silently accepted.</li>
+                    <li><strong class="text-gray-200">Header tampering, including a KDF downgrade.</strong> Every header field is bound into the AEAD as associated data. Lowering the derivation cost in the header invalidates the tag, so the attack fails loudly instead of silently weakening your key.</li>
+                </ul>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg border-l-4 border-gray-500">
+                <h3 class="font-bold text-gray-400 mb-3">✗ Does NOT defend against</h3>
+                <ul class="text-sm text-gray-500 space-y-3">
+                    <li><strong class="text-gray-300">Malware already running as your user or root while the vault is unlocked.</strong> That is endpoint hygiene, not a vault problem — keep your operating system clean. This project exists precisely because of that lesson.</li>
+                    <li><strong class="text-gray-300">A gun to your head.</strong> There are no duress features. Coldguard will not ask you for a second password, because a second password is still a password you have to give up.</li>
+                    <li><strong class="text-gray-300">Physical possession of an unlocked machine.</strong> If the vault is open on a laptop you have lost, the secrets are on screen.</li>
+                </ul>
+            </div>
+        </div>
+        <p class="mt-8 text-sm text-gray-500">
+            One more limit, stated plainly: <strong class="text-gray-400">key zeroization is best-effort at the Python level</strong>. Coldguard overwrites and drops the buffers it controls, but immutable <code class="text-gray-400 bg-black/60 px-1 rounded">bytes</code> objects inside the interpreter or its libraries cannot be overwritten, and the OS may keep copies in caches, swap, or garbage-collected pages. It is a defence-in-depth measure, not a guarantee. The real protection is minimising how long secrets sit unlocked in memory — which is exactly why auto-lock, zeroization, and the clipboard countdown exist.
+        </p>
+    </div>
+</section>
+
+<!-- Crypto spec -->
+<section class="py-16 reveal-section" aria-label="Crypto Specification">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-green-400 font-bold text-2xl md:text-3xl mb-5 reveal">Crypto Spec</h2>
+        <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400 mb-8">
+            <pre class="font-mono text-sm text-green-300 whitespace-pre-wrap">master passphrase ──Argon2id──▶ KEK ──wrap──▶ header[wrapped_DEK]
+                                     ▲
+random 256-bit DEK ──────────────────┘
+       │
+       └──AES-256-GCM──▶ encrypted entry body (header bound as AAD)</pre>
+        </div>
+        <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400">
+            <div class="space-y-4 font-mono text-sm">
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-gray-400">Key derivation</span>
+                    <span class="text-green-400">Argon2id — 64 MiB / t=3 / p=4 (versioned in the header)</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-gray-400">Encryption</span>
+                    <span class="text-green-400">AES-256-GCM, full header bound as AAD</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-gray-400">Key hierarchy</span>
+                    <span class="text-green-400">KEK wraps DEK — passphrase change re-wraps, never re-encrypts</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-gray-400">Wrong passphrase</span>
+                    <span class="text-green-400">One generic error — no distinguishing oracle</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-gray-400">Auto-lock</span>
+                    <span class="text-green-400">5 min idle (configurable to 1 min), keys zeroized on lock</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-gray-400">Clipboard</span>
+                    <span class="text-green-400">Auto-clear after 30 s, visible countdown</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-gray-400">Backups</span>
+                    <span class="text-green-400">10 rotating ciphertext backups, atomic writes</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-gray-400">Crypto core</span>
+                    <span class="text-green-400">~600 lines of Python, 3 pinned dependencies, 97 tests</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">License</span>
+                    <span class="text-green-400">MIT (open source)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Download -->
+<section id="download" class="py-16 reveal-section" aria-label="Download Coldguard">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-green-400 font-bold text-2xl md:text-3xl mb-5 reveal">Download Coldguard</h2>
+        <p class="mb-8 text-gray-400">
+            Coldguard v1.1.0 — released 2026-12-24, MIT licensed, free and open source. Windows builds are attached to the GitHub release; Linux and WSL install from source, and the README walks through it in four commands.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400">
+                <h3 class="font-bold text-green-300 mb-2">Windows — Desktop App</h3>
+                <p class="text-sm text-gray-400 mb-4">Standalone single-file executable. No installer, no runtime, no admin prompt. Run it and it opens your vault.</p>
+                <a href="https://github.com/Roughn3ck/coldguard/releases/download/v1.1.0/Coldguard.exe" target="_blank" rel="noopener noreferrer" class="inline-block bg-green-500 hover:bg-green-600 text-black font-bold px-6 py-3 rounded-lg uppercase tracking-wider transition-all duration-300 shadow-2xl border-2 border-green-300 text-sm">
+                    Coldguard.exe — v1.1.0 ⬇
+                </a>
+                <p class="text-xs text-gray-500 mt-3 font-mono">Windows • v1.1.0 • MIT</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400">
+                <h3 class="font-bold text-green-300 mb-2">Windows — CLI</h3>
+                <p class="text-sm text-gray-400 mb-4">The same codebase as a console tool: <code class="text-green-300 bg-black/60 px-1 rounded">init</code>, <code class="text-green-300 bg-black/60 px-1 rounded">add</code>, <code class="text-green-300 bg-black/60 px-1 rounded">get</code>, <code class="text-green-300 bg-black/60 px-1 rounded">list</code>, <code class="text-green-300 bg-black/60 px-1 rounded">expiring</code>. Script it, pipe it, cron it.</p>
+                <a href="https://github.com/Roughn3ck/coldguard/releases/download/v1.1.0/coldguard-cli.exe" target="_blank" rel="noopener noreferrer" class="inline-block border border-green-500 text-green-400 hover:bg-green-500/10 font-bold px-6 py-3 rounded-lg uppercase tracking-wider transition-all duration-300 text-sm">
+                    coldguard-cli.exe — v1.1.0 ⬇
+                </a>
+                <p class="text-xs text-gray-500 mt-3 font-mono">Windows • v1.1.0 • MIT</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400">
+                <h3 class="font-bold text-green-300 mb-2">Linux / WSL — Install From Source</h3>
+                <p class="text-sm text-gray-400 mb-4">Python 3.11+ and a virtualenv. There is no Linux binary in the v1.1.0 release — the README covers clone, venv, install, and creating your first vault.</p>
+                <a href="https://github.com/Roughn3ck/coldguard#quick-start" target="_blank" rel="noopener noreferrer" class="inline-block border border-green-500 text-green-400 hover:bg-green-500/10 font-bold px-6 py-3 rounded-lg uppercase tracking-wider transition-all duration-300 text-sm">
+                    Linux install instructions →
+                </a>
+                <p class="text-xs text-gray-500 mt-3 font-mono">Linux • WSL • Python 3.11+</p>
+            </div>
+            <div class="bg-black/60 p-6 rounded-lg border-l-4 border-gray-500">
+                <h3 class="font-bold text-gray-300 mb-2">Source Code</h3>
+                <p class="text-sm text-gray-400 mb-4">Read it, fork it, audit it, patch it. The crypto core is ~600 lines and the test suite is 97 tests — small enough to actually review.</p>
+                <a href="https://github.com/Roughn3ck/coldguard" target="_blank" rel="noopener noreferrer" class="inline-block bg-black/70 border border-gray-600 text-gray-300 hover:text-green-400 hover:border-green-400 font-bold px-6 py-3 rounded-lg uppercase tracking-wider transition-all duration-300 text-sm">
+                    View source on GitHub →
+                </a>
+                <p class="text-xs text-gray-500 mt-3 font-mono">github.com/Roughn3ck/coldguard</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why This Is an Executive Mind Product -->
+<section class="py-16 reveal-section" aria-label="Why Coldguard">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-green-400 font-bold text-2xl md:text-3xl mb-5 reveal">Why This Is an Executive Mind Product</h2>
+        <p class="mb-6 text-gray-300">
+            Every product we ship is built on the same principle: <strong class="text-green-300">own the stack</strong>. No SaaS vendor in the middle. No third-party service reading your private data. If we wouldn't run it on our own machine, we don't ship it.
+        </p>
+        <p class="mb-6 text-gray-300">
+            <strong class="text-green-300">Coldguard</strong> is part of <a href="/" class="text-green-400 hover:text-green-300 underline">The Pack</a> — the same architecture that runs Executive Mind's own operations. <a href="/armchair" class="text-green-400 hover:text-green-300 underline">Agent In The Armchair</a> handles the meeting room. <a href="/gym-tracker" class="text-green-400 hover:text-green-300 underline">Gym Tracker</a> handles the training log. Same philosophy across all three: <em>local, open, no lock-in, your hardware, your data.</em>
+        </p>
+        <p class="mb-6 text-gray-300">
+            The README's closing line is the whole product in nine words: <em>the best password manager is one you can actually audit.</em> That is the bar. If the crypto core can't be read end to end, it doesn't ship.
+        </p>
+    </div>
+</section>
+
+<!-- About the Developer -->
+<section class="py-16 reveal-section" aria-label="About Kris Racette">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-green-400 font-bold text-2xl md:text-3xl mb-5 reveal">About the Developer</h2>
+        <div class="bg-black/60 p-6 rounded-lg border-l-4 border-green-400">
+            <p class="text-gray-300 mb-4">
+                <strong class="text-green-300">Kris Racette</strong> (also known as Kristopher Racette and Kristopher Marc Racette) is the Founder of <a href="https://executivemind.io" class="text-green-400 hover:text-green-300 underline">Executive Mind</a> and the creator of <strong class="text-green-300">Coldguard</strong>. With 18+ years of accounting experience and a Master of Commerce from the University of New South Wales, Kris brings the same engineering rigour to security infrastructure that he brings to financial architecture.
+            </p>
+            <p class="text-gray-300 mb-4">
+                Coldguard is part of The Pack — the open-source ecosystem built and run by Executive Mind. Its crypto core was reviewed against a Bitwarden-style architecture comparison, with the security notes kept in the repository rather than hidden.
+            </p>
+            <p class="text-gray-300">
+                The source code is available for audit and contribution on GitHub. Executive Mind believes the same thing about vault data as it does about meeting audio and training data: <em>inspectable, portable, and yours.</em>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Backlinks -->
+<section class="py-8 reveal-section">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="flex flex-wrap justify-center gap-6 text-sm font-mono">
+            <a href="https://github.com/Roughn3ck/coldguard" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-green-400 transition">GitHub Repository →</a>
+            <a href="https://github.com/Roughn3ck/coldguard/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-green-400 transition">v1.1.0 Release →</a>
+            <a href="/" class="text-gray-500 hover:text-green-400 transition">Executive Mind Home →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<div data-footer-slot></div>
+
+<script>
+
+    // Matrix Rain Effect
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const chars = 'EMIND0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()';
+    const fontSize = 14;
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = Array(columns).fill(0);
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.floor(canvas.width / fontSize);
+        drops = Array(columns).fill(0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    function draw() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#56e98f';
+        ctx.font = fontSize + 'px monospace';
+        for (let i = 0; i < drops.length; i++) {
+            const text = chars.charAt(Math.floor(Math.random() * chars.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+    setInterval(draw, 33);
+</script>
+
+</body>
+</html>
